@@ -1,0 +1,3084 @@
+<!-- jweb-fiche
+{"matiere": "PSE", "titre": "LEARN PSE — accueil", "genre": "fiche", "nature": "Page interactive", "tags": ["PSE", "PSE1", "PSE2", "secourisme", "accueil"], "source": "Recommandations PSE, DGSCGC, déc. 2023 — LEARN_PSE (Drive A. FOR)"}
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEARN PSE</title>
+<meta name="description" content="Fiches interactives tirées des Recommandations PSE (DGSCGC, édition décembre 2023).">
+<style>
+/* LEARN_PSE — feuille commune à tout le site.
+   ⚠️ Gelée : les sessions qui écrivent les fiches ne la modifient pas. Un besoin
+   manquant se signale (voir _projet/CONVENTIONS.md § « Il manque un composant »).
+   Toutes les couleurs passent par les jetons ci-dessous : une fiche n'écrit
+   jamais de couleur en dur, sinon le thème sombre casse. */
+
+:root {
+  color-scheme: light;
+  --fond: #f6f6f3;
+  --surface: #ffffff;
+  --surface-2: #f0f0ec;
+  --surface-3: #e7e7e1;
+  --texte: #1b1c1e;
+  --texte-2: #54575d;
+  --texte-3: #7a7e85;
+  --bord: #e0e0da;
+  --bord-fort: #c9c9c1;
+  --accent: #1d5fb0;
+  --accent-doux: #e6eefa;
+  --ac: #1d5fb0;        /* fiche Apport de connaissances */
+  --ac-doux: #e6eefa;
+  --pr: #c0392b;        /* fiche Procédure */
+  --pr-doux: #fbe9e7;
+  --ft: #c96a00;        /* fiche Technique */
+  --ft-doux: #fdf0de;
+  --ok: #217a4b;
+  --ok-doux: #e3f3ea;
+  --attention: #9a6700;
+  --attention-doux: #fff4d6;
+  --danger: #b42318;
+  --danger-doux: #fde8e6;
+  --info: #3b5b85;
+  --info-doux: #e8eef6;
+  --retenir: #6b3fa0;
+  --retenir-doux: #f1eafa;
+  /* Schémas SVG */
+  --sang: #b3261e;
+  --peau: #f2cfb3;
+  --peau-trait: #b98460;
+  --os: #efe9dc;
+  --materiel: #3a6ea5;
+  --trait: #3a3d42;
+  --ombre: 0 1px 2px rgba(20, 20, 20, .06), 0 4px 16px rgba(20, 20, 20, .05);
+  --rayon: 14px;
+  --rayon-s: 9px;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fond: #111316; --surface: #191c20; --surface-2: #21252a; --surface-3: #2a2f35;
+    --texte: #e9e9e6; --texte-2: #a9adb3; --texte-3: #82878e;
+    --bord: #2d3238; --bord-fort: #3d434a;
+    --accent: #7fb0f0; --accent-doux: #1b2a3d;
+    --ac: #7fb0f0; --ac-doux: #1b2a3d; --pr: #f08a7e; --pr-doux: #3a1f1c; --ft: #f0ab55; --ft-doux: #3a2a14;
+    --ok: #6fcf97; --ok-doux: #16301f; --attention: #f2c35b; --attention-doux: #33290f;
+    --danger: #ff8a80; --danger-doux: #3b1a17; --info: #9dbbe0; --info-doux: #1c2633;
+    --retenir: #c7a4f5; --retenir-doux: #2a1f3a;
+    --sang: #ff6b61; --peau: #c9a68b; --peau-trait: #8d6a50; --os: #d8d1c2; --materiel: #7fb0f0; --trait: #d0d3d8;
+    --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #111316; --surface: #191c20; --surface-2: #21252a; --surface-3: #2a2f35;
+  --texte: #e9e9e6; --texte-2: #a9adb3; --texte-3: #82878e;
+  --bord: #2d3238; --bord-fort: #3d434a;
+  --accent: #7fb0f0; --accent-doux: #1b2a3d;
+  --ac: #7fb0f0; --ac-doux: #1b2a3d; --pr: #f08a7e; --pr-doux: #3a1f1c; --ft: #f0ab55; --ft-doux: #3a2a14;
+  --ok: #6fcf97; --ok-doux: #16301f; --attention: #f2c35b; --attention-doux: #33290f;
+  --danger: #ff8a80; --danger-doux: #3b1a17; --info: #9dbbe0; --info-doux: #1c2633;
+  --retenir: #c7a4f5; --retenir-doux: #2a1f3a;
+  --sang: #ff6b61; --peau: #c9a68b; --peau-trait: #8d6a50; --os: #d8d1c2; --materiel: #7fb0f0; --trait: #d0d3d8;
+  --ombre: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--fond); color: var(--texte);
+  font: 16px/1.6 var(--police); overflow-x: hidden;
+}
+h1, h2, h3, h4 { line-height: 1.25; margin: 1.4em 0 .5em; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); margin: .2em 0 .3em; letter-spacing: -.01em; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+h4 { font-size: 1rem; color: var(--texte-2); text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
+p { margin: .5em 0 .9em; }
+a { color: var(--accent); }
+ul, ol { padding-left: 1.3em; }
+li { margin: .25em 0; }
+li::marker { color: var(--texte-3); }
+strong { font-weight: 650; }
+abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
+hr { border: 0; border-top: 1px solid var(--bord); margin: 2em 0; }
+img, svg { max-width: 100%; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.muet { color: var(--texte-2); }
+.petit { font-size: .88rem; }
+
+/* ---------- Barre du haut ---------- */
+.barre {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: .5rem;
+  padding: .55rem max(16px, calc((100vw - 1100px) / 2)); background: color-mix(in srgb, var(--fond) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord);
+}
+.barre .fil { flex: 1; min-width: 0; font-size: .9rem; color: var(--texte-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barre .fil a { color: var(--texte-2); text-decoration: none; }
+.barre .fil a:hover { color: var(--accent); }
+.bouton, .barre button {
+  display: inline-flex; align-items: center; gap: .35rem; border: 1px solid var(--bord); background: var(--surface);
+  border-radius: 999px; padding: .35rem .75rem; cursor: pointer; font-size: .88rem; white-space: nowrap;
+}
+.bouton:hover, .barre button:hover { border-color: var(--bord-fort); }
+.bouton[aria-pressed="true"], .barre button[aria-pressed="true"] { background: var(--accent-doux); border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) { .barre .lib { display: none; } }
+
+/* ---------- Page ---------- */
+.page { max-width: 1100px; margin: 0 auto; padding: 0 16px 80px; }
+.entete { padding: 28px 0 8px; }
+.surtitre { font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texte-3); font-weight: 600; }
+.chapeau { font-size: 1.08rem; color: var(--texte-2); max-width: 70ch; }
+.puces-src { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0; }
+
+/* Pastilles de source [05AC05 / 06-2018] — remplies par pse.js */
+.src {
+  display: inline-flex; align-items: center; gap: .3em; font: 600 .74rem/1 var(--mono); padding: .28em .5em;
+  border-radius: 6px; border: 1px solid currentColor; vertical-align: .1em; white-space: nowrap; text-decoration: none;
+  color: var(--texte-2); background: var(--surface);
+}
+.src.t-AC { color: var(--ac); background: var(--ac-doux); border-color: transparent; }
+.src.t-PR { color: var(--pr); background: var(--pr-doux); border-color: transparent; }
+.src.t-FT { color: var(--ft); background: var(--ft-doux); border-color: transparent; }
+.src.inconnu { color: var(--danger); background: var(--danger-doux); }
+.niveau { font: 700 .72rem/1 var(--police); padding: .3em .55em; border-radius: 999px; background: var(--surface-3); color: var(--texte-2); }
+.niveau.n1 { background: var(--ok-doux); color: var(--ok); }
+.niveau.n2 { background: var(--info-doux); color: var(--info); }
+
+/* ---------- Volets (onglets) d'une fiche ---------- */
+.volets-nav {
+  position: sticky; top: 49px; z-index: 15; display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none;
+  padding: .5rem 0; margin: 8px 0 18px; background: var(--fond); border-bottom: 1px solid var(--bord);
+}
+.volets-nav::-webkit-scrollbar { display: none; }
+.volets-nav button {
+  flex: none; display: inline-flex; align-items: center; gap: .4rem; border: 1px solid transparent; background: none;
+  padding: .45rem .8rem; border-radius: 999px; cursor: pointer; color: var(--texte-2); font-size: .92rem;
+}
+.volets-nav button:hover { background: var(--surface-2); }
+.volets-nav button[aria-selected="true"] { background: var(--surface); border-color: var(--bord); color: var(--texte); font-weight: 600; box-shadow: var(--ombre); }
+.volets-nav button.vu:not([aria-selected="true"])::after { content: "✓"; color: var(--ok); font-size: .8em; }
+.progression { height: 3px; background: var(--surface-3); border-radius: 3px; overflow: hidden; margin-top: -14px; margin-bottom: 18px; }
+.progression > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.volet { display: none; animation: apparait .25s ease; }
+.volet.actif { display: block; }
+body.tout-voir .volet { display: block; }
+body.tout-voir .volet + .volet { border-top: 1px dashed var(--bord-fort); margin-top: 36px; padding-top: 12px; }
+.volet > h2:first-child { margin-top: .2em; }
+.volet-pied { display: flex; justify-content: space-between; gap: .5rem; margin-top: 36px; }
+body.tout-voir .volet-pied { display: none; }
+@keyframes apparait { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Cartes, grilles ---------- */
+.carte-bloc { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 18px 20px; box-shadow: var(--ombre); margin: 14px 0; }
+.carte-bloc > :first-child { margin-top: 0; }
+.carte-bloc > :last-child { margin-bottom: 0; }
+.grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.grille-2 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+
+/* Carte-mémo « L'essentiel » */
+.memo { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); box-shadow: var(--ombre); overflow: hidden; }
+.memo-titre { display: flex; align-items: center; gap: .5rem; padding: 12px 18px; background: var(--surface-2); border-bottom: 1px solid var(--bord); font-weight: 700; }
+.memo-phrase { padding: 16px 18px 4px; font-size: 1.1rem; font-weight: 600; }
+.memo ol, .memo ul { margin: 0; padding: 10px 18px 16px 40px; }
+.memo li { margin: .45em 0; }
+
+/* Encadrés */
+.encart { border-radius: var(--rayon-s); padding: 12px 16px 12px 14px; margin: 14px 0; border-left: 4px solid; background: var(--surface-2); }
+.encart > :first-child { margin-top: 0; } .encart > :last-child { margin-bottom: 0; }
+.encart-titre { display: block; font-weight: 700; margin-bottom: .25em; }
+.encart.retenir { background: var(--retenir-doux); border-color: var(--retenir); }
+.encart.retenir .encart-titre { color: var(--retenir); }
+.encart.attention { background: var(--attention-doux); border-color: var(--attention); }
+.encart.attention .encart-titre { color: var(--attention); }
+.encart.danger { background: var(--danger-doux); border-color: var(--danger); }
+.encart.danger .encart-titre { color: var(--danger); }
+.encart.info { background: var(--info-doux); border-color: var(--info); }
+.encart.info .encart-titre { color: var(--info); }
+.encart.ok { background: var(--ok-doux); border-color: var(--ok); }
+.encart.ok .encart-titre { color: var(--ok); }
+
+/* « Non précisé par les Recos » — jamais comblé par autre chose */
+.absent { display: inline-block; font-size: .85rem; color: var(--texte-3); border: 1px dashed var(--bord-fort); border-radius: 6px; padding: .2em .6em; }
+
+/* Mise en relief d'un mot-clé (retenu des Recos) */
+.cle { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--attention) 28%, transparent) 58%); padding: 0 .1em; border-radius: 2px; }
+.chiffre { font-weight: 700; color: var(--accent); white-space: nowrap; }
+.jamais { font-weight: 700; color: var(--danger); }
+
+/* Sections d'une fiche Recos (Définition, Causes…) */
+.rubrique { margin: 18px 0; }
+.rubrique > h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .4em; font-size: 1.02rem; }
+.rubrique > h3 .src { margin-left: auto; }
+
+/* Tableaux */
+.tableau-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--bord); border-radius: var(--rayon-s); }
+table.tableau { width: 100%; border-collapse: collapse; font-size: .93rem; background: var(--surface); }
+.tableau th, .tableau td { padding: .6em .8em; border-bottom: 1px solid var(--bord); text-align: left; vertical-align: top; }
+.tableau th { background: var(--surface-2); font-weight: 650; }
+.tableau tr:last-child td { border-bottom: 0; }
+
+/* ---------- Geste (fiche technique) ---------- */
+.geste { border: 1px solid var(--bord); border-radius: var(--rayon); background: var(--surface); box-shadow: var(--ombre); margin: 18px 0; overflow: hidden; }
+.geste > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: .6rem; padding: 14px 18px; font-weight: 700; font-size: 1.05rem; }
+.geste > summary::-webkit-details-marker { display: none; }
+.geste > summary::after { content: "▾"; margin-left: auto; color: var(--texte-3); transition: transform .2s; }
+.geste:not([open]) > summary::after { transform: rotate(-90deg); }
+.geste > summary .src { font-size: .7rem; }
+.geste-corps { padding: 0 18px 18px; border-top: 1px solid var(--bord); }
+.geste-corps .rubrique:first-child { margin-top: 14px; }
+
+/* Étapes pas à pas */
+.etapes { counter-reset: e; list-style: none; padding: 0; margin: 12px 0; }
+.etapes > li { counter-increment: e; position: relative; padding: 10px 12px 10px 48px; margin: 8px 0; background: var(--surface-2); border-radius: var(--rayon-s); }
+.etapes > li::before {
+  content: counter(e); position: absolute; left: 10px; top: 9px; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: .85rem; background: var(--accent); color: var(--surface);
+}
+.etapes.pas-a-pas > li { display: none; }
+.etapes.pas-a-pas > li.courante { display: block; animation: apparait .25s ease; }
+.etapes-cmd { display: flex; align-items: center; gap: .5rem; margin: 6px 0 14px; flex-wrap: wrap; }
+.etapes-cmd .compte { font-size: .88rem; color: var(--texte-2); margin-right: auto; }
+.etapes li figure { margin: 10px 0 2px; }
+
+/* Arbre de décision */
+.arbre { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 16px 18px; box-shadow: var(--ombre); margin: 16px 0; }
+.arbre-chemin { display: flex; flex-direction: column; gap: 10px; }
+.arbre .noeud { display: none; }
+.arbre .noeud.montre { display: block; animation: apparait .25s ease; }
+.arbre .question { font-weight: 650; margin: 0 0 .5em; }
+.arbre .choix { display: flex; flex-wrap: wrap; gap: .4rem; }
+.arbre .choix button { border: 1px solid var(--bord-fort); background: var(--surface-2); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; }
+.arbre .choix button:hover { border-color: var(--accent); }
+.arbre .choix button.pris { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.arbre .noeud.passe .choix button:not(.pris) { opacity: .45; }
+.arbre .action { border-left: 4px solid var(--pr); background: var(--pr-doux); padding: 10px 14px; border-radius: var(--rayon-s); }
+.arbre .action.fin { border-color: var(--ok); background: var(--ok-doux); }
+.arbre-cmd { margin-top: 12px; display: flex; justify-content: flex-end; }
+
+/* ---------- Schémas ---------- */
+figure.schema { margin: 16px 0; background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 14px; text-align: center; }
+figure.schema svg { width: 100%; height: auto; max-height: 420px; display: block; margin: 0 auto; }
+figure.schema figcaption { font-size: .86rem; color: var(--texte-2); margin-top: 8px; }
+.schema text { fill: var(--texte); font-family: var(--police); }
+.schema .t2 { fill: var(--texte-2); }
+.schema .t-inv { fill: var(--surface); }  /* texte clair sur forme foncée */
+.schema .trait { stroke: var(--trait); fill: none; }
+.schema .peau { fill: var(--peau); stroke: var(--peau-trait); }
+.schema .sang { fill: var(--sang); }
+.schema .sang-trait { stroke: var(--sang); fill: none; }
+.schema .materiel { fill: var(--materiel); }
+.schema .materiel-trait { stroke: var(--materiel); fill: none; }
+.schema .os { fill: var(--os); stroke: var(--trait); }
+.schema .fond { fill: var(--surface-2); }
+.schema .accent { fill: var(--accent); }
+.schema .danger { fill: var(--danger); }
+.schema .ok { fill: var(--ok); }
+.schema .ok-trait { stroke: var(--ok); fill: none; }
+.schema .danger-trait { stroke: var(--danger); fill: none; }
+@media (prefers-reduced-motion: reduce) { .schema * { animation: none !important; } }
+
+/* ---------- Teste-toi ---------- */
+.cartes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); margin: 14px 0; }
+.carte { perspective: 900px; min-height: 150px; cursor: pointer; }
+.carte-in { position: relative; width: 100%; height: 100%; min-height: 150px; transition: transform .45s; transform-style: preserve-3d; }
+.carte.retournee .carte-in { transform: rotateY(180deg); }
+.recto, .verso {
+  position: absolute; inset: 0; backface-visibility: hidden; border-radius: var(--rayon); padding: 14px 16px; border: 1px solid var(--bord);
+  display: flex; flex-direction: column; justify-content: center; box-shadow: var(--ombre); overflow: auto;
+}
+.recto { background: var(--surface); font-weight: 600; }
+.recto::after { content: "Retourner ↻"; font-size: .75rem; font-weight: 400; color: var(--texte-3); margin-top: auto; padding-top: 8px; }
+.verso { background: var(--accent-doux); transform: rotateY(180deg); font-size: .93rem; }
+
+.qcm { counter-reset: q; }
+.qcm .question { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 16px 18px; margin: 14px 0; box-shadow: var(--ombre); counter-increment: q; }
+.qcm .enonce { font-weight: 650; margin: 0 0 .6em; }
+.qcm .enonce::before { content: "Q" counter(q) " · "; color: var(--texte-3); }
+.qcm .options { display: grid; gap: 8px; }
+.qcm .options button {
+  text-align: left; border: 1px solid var(--bord-fort); background: var(--surface-2); border-radius: var(--rayon-s); padding: .6rem .8rem; cursor: pointer;
+}
+.qcm .options button:hover:not(:disabled) { border-color: var(--accent); }
+.qcm .options button.bonne { background: var(--ok-doux); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.qcm .options button.fausse { background: var(--danger-doux); border-color: var(--danger); color: var(--danger); }
+.qcm .options button:disabled { cursor: default; }
+.qcm .explication { display: none; margin-top: 10px; font-size: .93rem; padding: 10px 12px; border-radius: var(--rayon-s); background: var(--surface-2); }
+.qcm .question.repondue .explication { display: block; }
+.qcm-score { position: sticky; bottom: 12px; display: flex; gap: .6rem; align-items: center; justify-content: space-between; background: var(--surface); border: 1px solid var(--bord); border-radius: 999px; padding: .5rem .6rem .5rem 1rem; box-shadow: var(--ombre); margin-top: 18px; }
+
+/* ---------- Mode révision : masquer pour se tester ---------- */
+body.revision .cache, body.revision .memo li, body.revision .etapes > li > .cache-etape {
+  filter: blur(6px); cursor: pointer; user-select: none; transition: filter .2s;
+}
+body.revision .cache.vu, body.revision .memo li.vu { filter: none; }
+.bandeau-revision { display: none; }
+body.revision .bandeau-revision { display: block; }
+
+/* ---------- Pied ---------- */
+.fiche-pied { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--bord); font-size: .9rem; color: var(--texte-2); }
+.fiche-pied ul { list-style: none; padding: 0; }
+.fiche-pied li { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+.nav-fiches { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.nav-fiches a { flex: 1 1 220px; text-decoration: none; color: var(--texte); background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 12px 16px; }
+.nav-fiches a:hover { border-color: var(--accent); }
+.nav-fiches a.suiv { text-align: right; }
+.nav-fiches small { display: block; color: var(--texte-3); }
+.maitrise { display: inline-flex; align-items: center; gap: .5rem; }
+
+/* Lien vers une autre fiche du site (résolu par pse.js) */
+a.lien-fiche { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+a.lien-fiche.a-venir { color: var(--texte-2); border-bottom-style: dashed; cursor: default; }
+a.lien-fiche.a-venir::after { content: " (à venir)"; font-size: .8em; color: var(--texte-3); }
+
+/* ---------- Accueil ---------- */
+.accueil-hero { padding: 36px 0 12px; }
+.recherche { display: flex; gap: .5rem; flex-wrap: wrap; margin: 16px 0 8px; }
+.recherche input { flex: 1 1 260px; font: inherit; padding: .7rem 1rem; border-radius: 999px; border: 1px solid var(--bord-fort); background: var(--surface); color: var(--texte); }
+.filtres { display: flex; gap: .4rem; flex-wrap: wrap; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.stat { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 10px 16px; min-width: 130px; }
+.stat b { display: block; font-size: 1.5rem; }
+.stat span { font-size: .85rem; color: var(--texte-2); }
+.partie { margin: 28px 0; }
+.partie-titre { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; border-bottom: 1px solid var(--bord); padding-bottom: 6px; }
+.partie-titre h2 { margin: 0; font-size: 1.2rem; }
+.partie-titre .muet { font-size: .85rem; }
+.tuiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); margin-top: 12px; }
+.tuile { display: flex; flex-direction: column; gap: .4rem; text-decoration: none; color: var(--texte); background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 14px 16px; box-shadow: var(--ombre); transition: border-color .15s, transform .15s; }
+a.tuile:hover { border-color: var(--accent); transform: translateY(-1px); }
+.tuile .t { font-weight: 650; line-height: 1.3; }
+.tuile .codes { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: auto; }
+.tuile .codes .src { font-size: .66rem; }
+.tuile.a-faire { background: var(--surface-2); box-shadow: none; color: var(--texte-2); border-style: dashed; }
+.etat { font-size: .75rem; font-weight: 650; }
+.etat.fait { color: var(--ok); }
+.etat.a-faire { color: var(--texte-3); }
+.etat.maitrisee { color: var(--retenir); }
+.cache-filtre { display: none !important; }
+
+@media print {
+  .barre, .volets-nav, .progression, .volet-pied, .etapes-cmd, .nav-fiches, .qcm-score { display: none !important; }
+  .volet { display: block !important; }
+  .etapes.pas-a-pas > li { display: block !important; }
+  body { background: #fff; }
+}
+
+/* ---------- Statut d'apprentissage d'une fiche (10/10/2026) ---------- */
+.statut-fiche { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 12px 0 4px; }
+.statut-fiche .lib { font-size: .85rem; font-weight: 650; color: var(--texte-2); }
+.statut-choix { display: flex; flex-wrap: wrap; gap: .35rem; }
+.statut-choix button { font: inherit; font-size: .85rem; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--bord); background: var(--surface); color: var(--texte-2); }
+.statut-choix button:hover { border-color: var(--accent); }
+.statut-choix button[aria-checked="true"] { font-weight: 700; color: var(--texte); }
+.statut-choix .s-a-faire[aria-checked="true"]    { background: var(--surface-2); border-color: var(--texte-3); }
+.statut-choix .s-non-suivi[aria-checked="true"]    { background: var(--info-doux); border-color: var(--info); }
+.statut-choix .s-en-cours[aria-checked="true"]  { background: var(--attention-doux); border-color: var(--attention); }
+.statut-choix .s-terminee[aria-checked="true"]        { background: var(--ok-doux); border-color: var(--ok); }
+.statut-choix .s-a-revoir[aria-checked="true"] { background: var(--retenir-doux); border-color: var(--retenir); }
+.fiche-pied .statut-fiche { margin-top: 18px; }
+.etat.s-a-faire { color: var(--texte-3); }
+.etat.s-non-suivi { color: var(--info); }
+.etat.s-en-cours { color: var(--attention); }
+.etat.s-terminee { color: var(--ok); }
+.etat.s-a-revoir { color: var(--retenir); }
+
+</style>
+<script>
+/* Généré par _outils/plan.py depuis _sources/index.json — ne pas éditer. */
+window.PSE_SOURCES = {
+ "01AC01": {
+  "titre": "Le citoyen de Sécurité Civile",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "10–11"
+ },
+ "01AC02": {
+  "titre": "Enjeux et principes",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "12–14"
+ },
+ "01AC03": {
+  "titre": "Attitude et comportement du secouriste",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "15–17"
+ },
+ "01PR01": {
+  "titre": "L’abord relationnel en pratique",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "18–19"
+ },
+ "01PR02": {
+  "titre": "Intervenir auprès d’un enfant",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "20–21"
+ },
+ "01AC04": {
+  "titre": "Préservation du potentiel mental du secouriste",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "22–25"
+ },
+ "01FT01": {
+  "titre": "Évaluation de l’impact psychologique",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "26"
+ },
+ "01FT02": {
+  "titre": "Stabiliser l’état psycho-physiologique d’une victime",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "27–28"
+ },
+ "01FT03": {
+  "titre": "L’écoute active",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "29–30"
+ },
+ "01FT04": {
+  "titre": "La respiration contrôlée",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "31–32"
+ },
+ "01FT05": {
+  "titre": "La focalisation/défocalisation attentionnelle",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "33–34"
+ },
+ "02AC01": {
+  "titre": "Généralités sur les bilans",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "36"
+ },
+ "02PR01": {
+  "titre": "Premier regard",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "37"
+ },
+ "02PR02": {
+  "titre": "Deuxième regard",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "38"
+ },
+ "02PR03": {
+  "titre": "Troisième regard",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "39"
+ },
+ "02PR04": {
+  "titre": "Quatrième regard",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "40–41"
+ },
+ "02PR05": {
+  "titre": "Surveillance de la victime",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "42"
+ },
+ "02PR06": {
+  "titre": "Transmission du bilan",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "43"
+ },
+ "02FT01": {
+  "titre": "Retournement à deux secouristes",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "44–45"
+ },
+ "02FT02": {
+  "titre": "Retournement à un secouriste",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "46"
+ },
+ "02FT03": {
+  "titre": "Évaluation de la fonction respiratoire",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "47–48"
+ },
+ "02FT04": {
+  "titre": "Évaluation de la fonction circulatoire",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "49–51"
+ },
+ "02FT05": {
+  "titre": "Mesure de la glycémie capillaire",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "52–53"
+ },
+ "02FT06": {
+  "titre": "Mesure de la pression artérielle",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "54–56"
+ },
+ "02FT07": {
+  "titre": "Mesure de la saturation pulsée en oxygène",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "57–58"
+ },
+ "02FT08": {
+  "titre": "Mesure de la température",
+  "date": "09-2019",
+  "niveau": "1",
+  "pages": "59–60"
+ },
+ "02FT09": {
+  "titre": "Évaluation de la fonction neurologique",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "61–64"
+ },
+ "02FT10": {
+  "titre": "Mesure de la douleur",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "65–68"
+ },
+ "02FT11": {
+  "titre": "Recherche des lésions",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "69–70"
+ },
+ "02FT12": {
+  "titre": "Réaliser un électrocardiogramme",
+  "date": "12-2022",
+  "niveau": "",
+  "pages": "71–73"
+ },
+ "03AC01": {
+  "titre": "Équipement de protection individuelle",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "75–76"
+ },
+ "03PR01": {
+  "titre": "Sécurité sur intervention",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "77"
+ },
+ "03PR02": {
+  "titre": "Sécurité sur intervention particulière",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "78–80"
+ },
+ "03FT01": {
+  "titre": "Dégagement d’urgence",
+  "date": "09-2019",
+  "niveau": "1",
+  "pages": "81–82"
+ },
+ "04AC01": {
+  "titre": "Accident d’exposition à un risque viral",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "84"
+ },
+ "04PR01": {
+  "titre": "Accident d’exposition à un risque viral",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "85"
+ },
+ "04AC02": {
+  "titre": "Risque infectieux",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "86–87"
+ },
+ "04PR02": {
+  "titre": "Précautions standards contre le risque infectieux",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "88"
+ },
+ "04PR03": {
+  "titre": "Précautions particulières contre le risque infectieux",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "89"
+ },
+ "04FT01": {
+  "titre": "Équipement en moyens de protection contre les agents infectieux",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "90–91"
+ },
+ "04FT02": {
+  "titre": "Friction des mains",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "92"
+ },
+ "04FT03": {
+  "titre": "Lavage des mains",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "93"
+ },
+ "04FT04": {
+  "titre": "Mise en place de gants stériles",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "94"
+ },
+ "04FT05": {
+  "titre": "Nettoyage et désinfection d’un véhicule ou d’un local",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "95–98"
+ },
+ "04FT06": {
+  "titre": "Nettoyage et désinfection du matériel",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "99–101"
+ },
+ "04FT07": {
+  "titre": "Retrait des gants à usage unique",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "102"
+ },
+ "04FT08": {
+  "titre": "Utilisation des détergents et désinfectants",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "103–104"
+ },
+ "04FT09": {
+  "titre": "Utilisation des emballages à élimination de déchets",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "105–106"
+ },
+ "05AC01": {
+  "titre": "Arrêt cardiaque",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "108–110"
+ },
+ "05PR01": {
+  "titre": "Arrêt cardiaque chez l’adulte",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "111"
+ },
+ "05PR02": {
+  "titre": "Arrêt cardiaque chez l’adulte en sauveteur isolé",
+  "date": "12-2022",
+  "niveau": "",
+  "pages": "112"
+ },
+ "05PR03": {
+  "titre": "Arrêt cardiaque chez l’enfant ou le nourrisson",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "113–114"
+ },
+ "05PR04": {
+  "titre": "Arrêt cardiaque chez l’enfant ou le nourrisson en sauveteur isolé",
+  "date": "12-2022",
+  "niveau": "",
+  "pages": "115–116"
+ },
+ "05AC02": {
+  "titre": "Détresse circulatoire",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "117–118"
+ },
+ "05PR05": {
+  "titre": "Détresse circulatoire",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "119"
+ },
+ "05AC03": {
+  "titre": "Détresse neurologique",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "120–121"
+ },
+ "05PR06": {
+  "titre": "Détresse neurologique",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "122"
+ },
+ "05AC04": {
+  "titre": "Détresse respiratoire",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "123–124"
+ },
+ "05PR07": {
+  "titre": "Détresse respiratoire",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "125"
+ },
+ "05AC05": {
+  "titre": "Hémorragie externe",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "126"
+ },
+ "05PR08": {
+  "titre": "Hémorragie externe",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "127"
+ },
+ "05AC06": {
+  "titre": "Hémorragies extériorisées",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "128"
+ },
+ "05PR09": {
+  "titre": "Hémorragie extériorisée",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "129"
+ },
+ "05AC07": {
+  "titre": "Obstruction des voies aériennes par un corps étranger",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "130–131"
+ },
+ "05PR10": {
+  "titre": "Obstruction partielle des voies aériennes",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "132"
+ },
+ "05PR11": {
+  "titre": "Obstruction complète des voies aériennes",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "133"
+ },
+ "05AC08": {
+  "titre": "Perte de connaissance",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "134"
+ },
+ "05PR12": {
+  "titre": "Perte de connaissance",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "135"
+ },
+ "05PR13": {
+  "titre": "Perte de connaissance en sauveteur isolé",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "136"
+ },
+ "05AC09": {
+  "titre": "Section de membre",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "137"
+ },
+ "05PR14": {
+  "titre": "Section de membre",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "138"
+ },
+ "05FT01": {
+  "titre": "Administration d’oxygène par insufflation",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "139"
+ },
+ "05FT02": {
+  "titre": "Aspiration de mucosité",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "140–141"
+ },
+ "05FT03": {
+  "titre": "Compression manuelle",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "142"
+ },
+ "05FT04": {
+  "titre": "Compressions thoraciques",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "143–144"
+ },
+ "05FT05": {
+  "titre": "Désobstruction par la méthode des claques dans le dos",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "145–146"
+ },
+ "05FT06": {
+  "titre": "Désobstruction par la méthode des compressions abdominales",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "147"
+ },
+ "05FT07": {
+  "titre": "Désobstruction par la méthode des compressions thoraciques",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "148–149"
+ },
+ "05FT08": {
+  "titre": "Garrot",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "150–151"
+ },
+ "05FT09": {
+  "titre": "Libération des voies aériennes chez une victime assise",
+  "date": "09-2019",
+  "niveau": "1",
+  "pages": "152"
+ },
+ "05FT10": {
+  "titre": "Libération des voies aériennes chez une victime non traumatisée",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "153–154"
+ },
+ "05FT11": {
+  "titre": "Libération des voies aériennes chez une victime traumatisée",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "155"
+ },
+ "05FT12": {
+  "titre": "Mise en place d’une canule oropharyngée",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "156–157"
+ },
+ "05FT13": {
+  "titre": "Pansement compressif",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "158–159"
+ },
+ "05FT14": {
+  "titre": "Gaze imbibée de substance hémostatique",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "160"
+ },
+ "05FT15": {
+  "titre": "Utilisation d’un défibrillateur automatisé externe",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "161–165"
+ },
+ "05FT16": {
+  "titre": "Ventilation artificielle par une méthode orale",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "166–167"
+ },
+ "05FT17": {
+  "titre": "Ventilation artificielle par un insufflateur manuel",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "168–170"
+ },
+ "05FT18": {
+  "titre": "Position latérale de sécurité à deux secouristes",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "171–172"
+ },
+ "05FT19": {
+  "titre": "Position latérale de sécurité à un secouriste",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "173–174"
+ },
+ "05FT20": {
+  "titre": "Administration d’oxygène par inhalation",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "175–177"
+ },
+ "05FT21": {
+  "titre": "Utilisation d’une bouteille d’oxygène",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "178–180"
+ },
+ "05FT22": {
+  "titre": "Techniques de réchauffement d’une victime",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "181–182"
+ },
+ "06AC01": {
+  "titre": "Accident vasculaire cérébral",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "184–185"
+ },
+ "06PR01": {
+  "titre": "Accident vasculaire cérébral",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "186"
+ },
+ "06AC02": {
+  "titre": "Crise convulsive généralisée",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "187–188"
+ },
+ "06PR02": {
+  "titre": "Crise convulsive généralisée",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "189"
+ },
+ "06AC03": {
+  "titre": "Crise d’asthme",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "190–191"
+ },
+ "06PR03": {
+  "titre": "Crise d’asthme",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "192"
+ },
+ "06AC04": {
+  "titre": "Douleur thoracique (non traumatique)",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "193–194"
+ },
+ "06PR04": {
+  "titre": "Douleur thoracique (non traumatique)",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "195"
+ },
+ "06AC05": {
+  "titre": "Malaise hypoglycémique chez le diabétique",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "196–197"
+ },
+ "06PR05": {
+  "titre": "Malaise hypoglycémique chez le diabétique",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "198"
+ },
+ "06AC06": {
+  "titre": "Malaise et aggravation de maladie",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "199–200"
+ },
+ "06PR06": {
+  "titre": "Malaise et aggravation de maladie",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "201"
+ },
+ "06AC07": {
+  "titre": "Réaction allergique grave",
+  "date": "11-2021",
+  "niveau": "",
+  "pages": "202–203"
+ },
+ "06PR07": {
+  "titre": "Réaction allergique grave",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "204"
+ },
+ "06FT01": {
+  "titre": "Positions d’attente et de transport",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "205–206"
+ },
+ "06FT02": {
+  "titre": "Aide à la prise de médicaments",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "207–209"
+ },
+ "06FT03": {
+  "titre": "Manœuvres physiques",
+  "date": "11/2021",
+  "niveau": "1",
+  "pages": "210"
+ },
+ "07AC01": {
+  "titre": "Accident électrique",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "212–213"
+ },
+ "07PR01": {
+  "titre": "Accident électrique",
+  "date": "12-2023",
+  "niveau": "2",
+  "pages": "214"
+ },
+ "07AC02": {
+  "titre": "Accidents liés à la plongée",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "215–217"
+ },
+ "07PR02": {
+  "titre": "Accidents liés à la plongée",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "218"
+ },
+ "07AC03": {
+  "titre": "Accouchement inopiné",
+  "date": "12-2023",
+  "niveau": "2",
+  "pages": "219–220"
+ },
+ "07PR03": {
+  "titre": "Accouchement inopiné",
+  "date": "12-2023",
+  "niveau": "2",
+  "pages": "221–222"
+ },
+ "07PR04": {
+  "titre": "Prise en charge du nouveau-né à la naissance",
+  "date": "12-2022",
+  "niveau": "2",
+  "pages": "223–224"
+ },
+ "07FT01": {
+  "titre": "Soin au cordon ombilical",
+  "date": "12-2022",
+  "niveau": "2",
+  "pages": "225–226"
+ },
+ "07AC04": {
+  "titre": "Affections liées à la chaleur",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "227–228"
+ },
+ "07PR05": {
+  "titre": "Prendre en charge une affection liée à la chaleur",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "229–230"
+ },
+ "07AC05": {
+  "titre": "Compression de membre",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "231"
+ },
+ "07PR06": {
+  "titre": "Compression de membre",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "232"
+ },
+ "07AC06": {
+  "titre": "Gelures",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "233–234"
+ },
+ "07PR07": {
+  "titre": "Gelures",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "235"
+ },
+ "07AC07": {
+  "titre": "Hypothermie",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "236–237"
+ },
+ "07PR08": {
+  "titre": "Hypothermie",
+  "date": "12-2022",
+  "niveau": "2",
+  "pages": "238–239"
+ },
+ "07AC08": {
+  "titre": "Intoxications",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "240–241"
+ },
+ "07PR09": {
+  "titre": "Intoxications",
+  "date": "11-2021",
+  "niveau": "2",
+  "pages": "242"
+ },
+ "07PR10": {
+  "titre": "Intoxication en environnement toxique",
+  "date": "09-2014",
+  "niveau": "2",
+  "pages": "243"
+ },
+ "07AC09": {
+  "titre": "Noyade",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "244–245"
+ },
+ "07PR11": {
+  "titre": "Noyade",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "246–247"
+ },
+ "07AC10": {
+  "titre": "Pendaison, strangulation",
+  "date": "09-2021",
+  "niveau": "2",
+  "pages": "248"
+ },
+ "07PR12": {
+  "titre": "Pendaison, strangulation",
+  "date": "12-2022",
+  "niveau": "2",
+  "pages": "249"
+ },
+ "07AC11": {
+  "titre": "Piqûres et morsures",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "250–251"
+ },
+ "07PR13": {
+  "titre": "Piqûres et morsures",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "252–253"
+ },
+ "07AC12": {
+  "titre": "Syndrome de suspension",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "254–255"
+ },
+ "07PR14": {
+  "titre": "Syndrome de suspension",
+  "date": "12-2023",
+  "niveau": "",
+  "pages": "256"
+ },
+ "07AC13": {
+  "titre": "Victimes d’explosion",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "257–258"
+ },
+ "07PR15": {
+  "titre": "Victimes d’explosion",
+  "date": "06-2018",
+  "niveau": "",
+  "pages": "259"
+ },
+ "07AC14": {
+  "titre": "Victimes d’avalanche",
+  "date": "11-2021",
+  "niveau": "",
+  "pages": "260"
+ },
+ "07PR16": {
+  "titre": "Victimes d’avalanche",
+  "date": "11-2021",
+  "niveau": "",
+  "pages": "261"
+ },
+ "07AC15": {
+  "titre": "Accident liés à la foudre",
+  "date": "11-2021",
+  "niveau": "",
+  "pages": "262–263"
+ },
+ "07PR17": {
+  "titre": "Accidents liés à la foudre",
+  "date": "11-2021",
+  "niveau": "",
+  "pages": "264"
+ },
+ "08AC01": {
+  "titre": "Brûlures",
+  "date": "06-2018",
+  "niveau": "1",
+  "pages": "266–267"
+ },
+ "08PR01": {
+  "titre": "Brûlures",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "268–269"
+ },
+ "08AC02": {
+  "titre": "Plaie",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "270–271"
+ },
+ "08PR02": {
+  "titre": "Plaie",
+  "date": "11-2021",
+  "niveau": "1",
+  "pages": "272–273"
+ },
+ "08AC03": {
+  "titre": "Traumatisme de l’abdomen",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "274"
+ },
+ "08PR03": {
+  "titre": "Traumatisme de l’abdomen",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "275"
+ },
+ "08AC04": {
+  "titre": "Traumatisme du bassin",
+  "date": "12-2023",
+  "niveau": "2",
+  "pages": "276–277"
+ },
+ "08PR04": {
+  "titre": "Traumatisme du bassin",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "278"
+ },
+ "08AC05": {
+  "titre": "Traumatisme du crâne",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "279–280"
+ },
+ "08PR05": {
+  "titre": "Traumatisme du crâne",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "281"
+ },
+ "08AC06": {
+  "titre": "Traumatisme du dos et du cou",
+  "date": "11-2021",
+  "niveau": "2",
+  "pages": "282–283"
+ },
+ "08PR06": {
+  "titre": "Traumatisme du dos et du cou",
+  "date": "12-2023",
+  "niveau": "2",
+  "pages": "284–289"
+ },
+ "08AC07": {
+  "titre": "Traumatisme du thorax",
+  "date": "09-2014",
+  "niveau": "2",
+  "pages": "290–291"
+ },
+ "08PR07": {
+  "titre": "Traumatisme du thorax",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "292"
+ },
+ "08AC08": {
+  "titre": "Traumatisme des membres",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "293–294"
+ },
+ "08PR08": {
+  "titre": "Traumatisme des membres",
+  "date": "09-2019",
+  "niveau": "1",
+  "pages": "295"
+ },
+ "08AC09": {
+  "titre": "Traumatisme de la face et de la face antérieure du cou",
+  "date": "12-2023",
+  "niveau": "2",
+  "pages": "296–297"
+ },
+ "08PR09": {
+  "titre": "Traumatisme de la face et de la face antérieure du cou",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "298"
+ },
+ "08FT01": {
+  "titre": "Contention pelvienne",
+  "date": "12-2023",
+  "niveau": "2",
+  "pages": "299–300"
+ },
+ "08FT02": {
+  "titre": "Immobilisation d’un membre au moyen d’une attelle à dépression",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "301–303"
+ },
+ "08FT03": {
+  "titre": "Immobilisation d’un membre au moyen d’une attelle modulable",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "304–306"
+ },
+ "08FT04": {
+  "titre": "Immobilisation d’un membre inférieur au moyen d’une attelle à traction",
+  "date": "09-2014",
+  "niveau": "2",
+  "pages": "307–308"
+ },
+ "08FT05": {
+  "titre": "Immobilisation d’un membre supérieur au moyen d’écharpes",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "309–310"
+ },
+ "08FT06": {
+  "titre": "Immobilisation générale sur un plan dur",
+  "date": "11-2021",
+  "niveau": "2",
+  "pages": "311–315"
+ },
+ "08FT07": {
+  "titre": "Immobilisation générale sur un matelas à dépression",
+  "date": "06-2018",
+  "niveau": "2",
+  "pages": "316–317"
+ },
+ "08FT08": {
+  "titre": "Maintien de la tête en position neutre",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "318–319"
+ },
+ "08FT09": {
+  "titre": "Pose de l’attelle cervico-thoracique",
+  "date": "11-2021",
+  "niveau": "2",
+  "pages": "320–322"
+ },
+ "08FT10": {
+  "titre": "Pose d’un collier cervical",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "323–324"
+ },
+ "08FT11": {
+  "titre": "Réalignement de membre",
+  "date": "09-2014",
+  "niveau": "2",
+  "pages": "325–326"
+ },
+ "08FT12": {
+  "titre": "Retrait d’un casque de protection",
+  "date": "09-2019",
+  "niveau": "1",
+  "pages": "327–328"
+ },
+ "08FT13": {
+  "titre": "Application de froid",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "329–330"
+ },
+ "08FT14": {
+  "titre": "Emballage au moyen d’un pansement stérile",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "331–332"
+ },
+ "08FT15": {
+  "titre": "Maintien d’un pansement",
+  "date": "09-2014",
+  "niveau": "1",
+  "pages": "333–334"
+ },
+ "08FT16": {
+  "titre": "Pansement",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "335–336"
+ },
+ "08FT17": {
+  "titre": "Utilisation d’un lot membre arraché ou sectionné",
+  "date": "12-2022",
+  "niveau": "1",
+  "pages": "337"
+ },
+ "09AC01": {
+  "titre": "Les personnes en situation de crise",
+  "date": "11-2021",
+  "niveau": "2",
+  "pages": "339–342"
+ },
+ "09PR01": {
+  "titre": "Prise en charge d’une personne en situation de crise",
+  "date": "11-2021",
+  "niveau": "2",
+  "pages": "343–354"
+ },
+ "10AC01": {
+  "titre": "Relevage et brancardage",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "356–359"
+ },
+ "10FT01": {
+  "titre": "Aide à la marche",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "360"
+ },
+ "10FT02": {
+  "titre": "Arrimage de la victime",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "361"
+ },
+ "10FT03": {
+  "titre": "Brancardage à quatre secouristes",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "362–364"
+ },
+ "10FT04": {
+  "titre": "Brancardage à trois secouristes",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "365–367"
+ },
+ "10FT05": {
+  "titre": "Déplacement d’une victime à l’aide d’une chaise de transport",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "368"
+ },
+ "10FT06": {
+  "titre": "Déplacement d’une victime non valide",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "369–370"
+ },
+ "10FT07": {
+  "titre": "Installation d’une victime dans un vecteur de transport",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "371–372"
+ },
+ "10FT08": {
+  "titre": "Préparation d’un dispositif de portage",
+  "date": "09-2019",
+  "niveau": "1",
+  "pages": "373–374"
+ },
+ "10FT09": {
+  "titre": "Relevage à l’aide d’un brancard cuillère",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "375–376"
+ },
+ "10FT10": {
+  "titre": "Relevage à quatre secouristes",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "377–379"
+ },
+ "10FT11": {
+  "titre": "Relevage à trois secouristes",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "380–383"
+ },
+ "10FT12": {
+  "titre": "Relevage d’une victime en position particulière",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "384–385"
+ },
+ "10FT13": {
+  "titre": "Transfert d’une victime à l’aide d’une alèse portoir",
+  "date": "09-2019",
+  "niveau": "2",
+  "pages": "386–387"
+ },
+ "11AC01": {
+  "titre": "Situation à nombreuses victimes",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "389–390"
+ },
+ "11FT01": {
+  "titre": "Repérage en cas de nombreuses victimes",
+  "date": "12-2023",
+  "niveau": "1",
+  "pages": "391–392"
+ },
+ "12AC01": {
+  "titre": "Informations générales",
+  "date": "09-2014",
+  "niveau": "12",
+  "pages": "394–395"
+ }
+};
+window.PSE_CHAPITRES = {
+ "01": "Attitude et comportement",
+ "02": "Bilans",
+ "03": "Protection et sécurité",
+ "04": "Hygiène et asepsie",
+ "05": "Urgences vitales",
+ "06": "Malaises et affections spécifiques",
+ "07": "Atteintes circonstancielles",
+ "08": "Traumatismes",
+ "09": "Souffrance psychique et comportements inhabituels",
+ "10": "Relevage et brancardage",
+ "11": "Situations particulières",
+ "12": "Divers"
+};
+
+</script>
+<script>
+/* Ordre des parties du site. Écrit par _outils/plan.py (structuration). */
+window.PSE_PARTIES = [
+ "p01-attitude-psy",
+ "p02-bilans",
+ "p03-protection-hygiene",
+ "p04-arret-cardiaque",
+ "p05-detresses",
+ "p06-hemorragies-malaises",
+ "p07-circonstancielles-1",
+ "p08-circonstancielles-2",
+ "p09-traumatismes",
+ "p10-immobilisations",
+ "p11-relevage-brancardage"
+];
+
+</script>
+<script>window.PSE_RACINE = ""; window.PSE_EMBARQUE = true;</script>
+<script>
+/* LEARN_PSE — comportements communs à tout le site.
+   ⚠️ Gelé : les sessions qui écrivent les fiches ne le modifient pas (voir
+   _projet/CONVENTIONS.md). Tout est déclaratif : une fiche écrit du HTML avec
+   les classes documentées, ce script fait le reste.
+
+   Chargé dans <head> (sans defer) après sources.js et parties.js : il pose le
+   thème avant le premier rendu, puis charge les manifestes des parties. */
+(function () {
+  "use strict";
+
+  // ---------- Stockage (peut échouer : navigation privée, file://…) ----------
+  const lire = (k, d) => { try { const v = localStorage.getItem("pse:" + k); return v === null ? d : v; } catch (e) { return d; } };
+  const ecrire = (k, v) => { try { if (v === null) localStorage.removeItem("pse:" + k); else localStorage.setItem("pse:" + k, v); } catch (e) { /* rien */ } };
+
+  // ---------- Thème, avant le premier rendu ----------
+  const appliquerTheme = (t) => {
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    else document.documentElement.removeAttribute("data-theme");
+  };
+  // Servie par le JWeb (/fiche/…) : toujours en clair, comme le hub des fiches (Ethan, 11/10/2026).
+  const SUR_JWEB = /^\/fiche\//.test(location.pathname);
+  // ?theme=dark|light force le thème sans le mémoriser (captures de vérification).
+  const themeUrl = new URLSearchParams(location.search).get("theme");
+  appliquerTheme(SUR_JWEB ? "light" : (themeUrl || lire("theme", "auto")));
+  const themeEffectif = () => {
+    const t = document.documentElement.getAttribute("data-theme");
+    if (t) return t;
+    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  };
+
+  // ---------- Chemins ----------
+  // Version « tout-en-un » pour le JWeb (_outils/publier_jweb.py) : le script est
+  // intégré à la page, sans src ; la racine du site et les manifestes arrivent
+  // alors par window.PSE_RACINE et des <script> intégrés à la suite de celui-ci.
+  const moi = document.currentScript && document.currentScript.src;
+  const RACINE = window.PSE_RACINE !== undefined ? window.PSE_RACINE
+    : moi ? moi.replace(/assets\/pse\.js(\?.*)?$/, "") : "../../";
+
+  // ---------- Registre des parties ----------
+  const PSE = window.PSE = window.PSE || {};
+  PSE.parties = PSE.parties || {};
+  PSE.partie = function (m) { PSE.parties[m.id] = m; };
+  PSE.pret = new Promise((ok) => {
+    const ids = window.PSE_PARTIES || [];
+    let reste = ids.length;
+    if (!reste || window.PSE_EMBARQUE) return ok();
+    ids.forEach((id) => {
+      const s = document.createElement("script");
+      s.src = RACINE + "parties/" + id + "/_partie.js";
+      s.onload = s.onerror = () => { if (--reste === 0) ok(); };
+      document.head.appendChild(s);
+    });
+  });
+  PSE.toutesFiches = function () {
+    const out = [];
+    (window.PSE_PARTIES || []).forEach((id) => {
+      const p = PSE.parties[id];
+      if (p) p.fiches.forEach((f) => out.push(Object.assign({ partie: p }, f)));
+    });
+    return out;
+  };
+  PSE.chemin = (f) => RACINE + "parties/" + f.partie.id + "/" + f.fichier;
+  PSE.niveauxDe = function (codes) {
+    const n = new Set();
+    codes.forEach((c) => { const s = (window.PSE_SOURCES || {})[c]; if (s && s.niveau) s.niveau.split("").forEach((x) => n.add(x)); else if (s) n.add("C"); });
+    return [...n].sort();
+  };
+  // ---------- Statut d'une fiche : les statuts du hub des fiches du JWeb ----------
+  // Ethan (11/10/2026) : toutes les fiches prennent les statuts du hub (lib/fiches_suivi.STATUTS).
+  // Sur le JWeb, le statut vit sur le serveur (/api/hub-fiches), donc le même sur PC et téléphone ;
+  // ailleurs (Drive, aperçu local), dans ce navigateur. « À faire » = aucun statut posé.
+  const STATUTS = [
+    ["a-faire", "○", "À faire"], ["en-cours", "◐", "En cours"], ["terminee", "✓", "Terminée"],
+    ["a-revoir", "↻", "À revoir"], ["non-suivi", "⊘", "Non traqué"],
+  ];
+  const ANCIENS = { "non-lu": "a-faire", "a-lire": "a-faire", "en-cours": "en-cours", "lu": "terminee", "a-reviser": "a-revoir" };
+  PSE.STATUTS = STATUTS;
+  const valide = (s) => STATUTS.some(([k]) => k === s);
+  // Ce que ce navigateur sait : statut posé ici, ou ancien statut à 5 valeurs (10/10), ou « maîtrisée ».
+  const statutLocal = (slug) => {
+    const s = lire("statut:" + slug, "");
+    if (valide(s)) return s;
+    if (ANCIENS[s]) return ANCIENS[s];
+    return lire("maitrise:" + slug, "") === "1" ? "terminee" : "a-faire";
+  };
+  // Clé du hub : « f: » + chemin sous fiches/ (ex. f:PSE/parties/p06-…/avc.html).
+  const cleDe = (slug) => {
+    const f = PSE.toutesFiches().find((x) => x.slug === slug);
+    if (!f) return "";
+    try { return "f:" + decodeURIComponent(new URL(PSE.chemin(f), location.href).pathname.replace(/^\/fiche\//, "")); } catch (e) { return ""; }
+  };
+  const serveur = {};   // clé → statut posé, lu sur le JWeb
+  PSE.suiviPret = !SUR_JWEB ? Promise.resolve() : fetch("/api/hub-fiches", { cache: "no-store" })
+    .then((r) => r.ok ? r.json() : null)
+    .then((d) => { ((d && d.sections) || []).forEach((s) => (s.tuiles || []).forEach((t) => { if (t.cle) serveur[t.cle] = t.statut || ""; })); })
+    .catch(() => {});
+  PSE.statut = (slug) => {
+    if (SUR_JWEB) { const c = cleDe(slug); if (c && valide(serveur[c])) return serveur[c]; }
+    return statutLocal(slug);
+  };
+  PSE.poserStatut = (slug, k) => {
+    ecrire("statut:" + slug, k === "a-faire" ? null : k);
+    ecrire("maitrise:" + slug, null);
+    const c = SUR_JWEB && cleDe(slug);
+    if (!c) return;
+    serveur[c] = k === "a-faire" ? "" : k;
+    fetch("/api/hub-fiches/statut", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cle: c, statut: k === "a-faire" ? "" : k }) }).catch(() => {});
+  };
+  // Un statut posé dans ce navigateur avant la synchro remonte une fois sur le serveur.
+  const remonterLocal = (slug) => {
+    if (!SUR_JWEB) return;
+    const c = cleDe(slug), l = statutLocal(slug);
+    if (c && !serveur[c] && l !== "a-faire") PSE.poserStatut(slug, l);
+  };
+  PSE.libelleStatut = (k) => { const s = STATUTS.find(([x]) => x === k) || STATUTS[0]; return s[1] + " " + s[2]; };
+  PSE.maitrisee = (slug) => PSE.statut(slug) === "terminee";
+
+  // ---------- Outils DOM ----------
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+  const el = (tag, attrs, ...enfants) => {
+    const e = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (v === null || v === undefined || v === false) return;
+      if (k === "class") e.className = v; else if (k === "html") e.innerHTML = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+    });
+    enfants.flat().forEach((c) => { if (c !== null && c !== undefined) e.append(c.nodeType ? c : document.createTextNode(c)); });
+    return e;
+  };
+  const typeDe = (code) => (code.match(/^\d{2}(AC|PR|FT)/) || [])[1] || "";
+  // « C » : fiche des Recos sans marque PSE① ni PSE② — enseignement non obligatoire.
+  const etiquetteNiveau = (n) => n === "C"
+    ? el("span", { class: "niveau", title: "Fiche des Recos non marquée PSE1/PSE2 : enseignement non obligatoire" }, "Complément")
+    : el("span", { class: "niveau n" + n }, "PSE" + n);
+
+  // ---------- Pastilles de source ----------
+  function remplirSources(racine) {
+    $$(".src[data-code]", racine).forEach((s) => {
+      if (s.dataset.fait) return;
+      s.dataset.fait = "1";
+      const code = s.dataset.code.toUpperCase();
+      const info = (window.PSE_SOURCES || {})[code];
+      if (!info) { s.classList.add("inconnu"); s.textContent = "[" + code + " ?]"; s.title = "Code absent des Recos PSE déc. 2023"; return; }
+      s.classList.add("t-" + typeDe(code));
+      if (!s.textContent.trim()) s.textContent = s.dataset.court !== undefined ? code : "[" + code + " / " + info.date + "]";
+      s.title = info.titre + " — " + (info.niveau ? "PSE" + info.niveau : "complément") + " — p. " + info.pages + " (Recos PSE déc. 2023)";
+      if (s.tagName === "A" && !s.getAttribute("href")) s.setAttribute("href", "#sources");
+    });
+  }
+
+  // Pour le script propre d'une fiche qui insère des pastilles après le chargement.
+  PSE.remplirSources = remplirSources;
+
+  // ---------- Barre du haut ----------
+  function barre(fil) {
+    let b = $(".barre");
+    if (!b) { b = el("header", { class: "barre" }); document.body.prepend(b); }
+    b.innerHTML = "";
+    b.append(el("nav", { class: "fil", "aria-label": "Fil d'Ariane" }, fil));
+    const outils = el("div", { style: "display:flex;gap:.4rem" });
+    if (document.body.classList.contains("fiche")) {
+      outils.append(
+        el("button", { type: "button", "aria-pressed": "false", title: "Afficher tous les volets à la suite", onclick: (e) => {
+          const on = document.body.classList.toggle("tout-voir"); e.currentTarget.setAttribute("aria-pressed", on);
+        } }, "☰", el("span", { class: "lib" }, " Tout voir")),
+        el("button", { type: "button", "aria-pressed": "false", title: "Masquer les notions clés pour se tester (clic pour révéler)", onclick: (e) => {
+          const on = document.body.classList.toggle("revision"); e.currentTarget.setAttribute("aria-pressed", on);
+          $$(".vu").forEach((x) => x.classList.remove("vu"));
+        } }, "🙈", el("span", { class: "lib" }, " Révision"))
+      );
+    }
+    const bt = el("button", { type: "button", title: "Thème clair / sombre", onclick: () => {
+      const t = themeEffectif() === "dark" ? "light" : "dark"; appliquerTheme(t); ecrire("theme", t); maj();
+    } });
+    const maj = () => { bt.textContent = themeEffectif() === "dark" ? "☀️" : "🌙"; };
+    maj();
+    if (!SUR_JWEB) outils.append(bt);   // sur le JWeb : toujours clair, comme le hub
+    b.append(outils);
+  }
+
+  // ---------- Volets (onglets) ----------
+  function volets() {
+    const vs = $$("section.volet");
+    if (!vs.length) return;
+    const slug = document.body.dataset.fiche || "";
+    const nav = el("nav", { class: "volets-nav", role: "tablist", "aria-label": "Parties de la fiche" });
+    const prog = el("div", { class: "progression" }, el("i"));
+    vs[0].before(nav, prog);
+    let vus = new Set((lire("vus:" + slug, "") || "").split(",").filter(Boolean));
+    const boutons = vs.map((v, i) => {
+      v.id = v.id || "v" + (i + 1);
+      v.setAttribute("role", "tabpanel");
+      const b = el("button", { type: "button", role: "tab", "aria-controls": v.id, onclick: () => montrer(i, true) },
+        v.dataset.icone ? el("span", { "aria-hidden": "true" }, v.dataset.icone) : null, v.dataset.titre || "Partie " + (i + 1));
+      nav.append(b);
+      const pied = el("div", { class: "volet-pied" },
+        i > 0 ? el("button", { class: "bouton", type: "button", onclick: () => montrer(i - 1, true) }, "← " + (vs[i - 1].dataset.titre || "")) : el("span"),
+        i < vs.length - 1 ? el("button", { class: "bouton", type: "button", onclick: () => montrer(i + 1, true) }, (vs[i + 1].dataset.titre || "") + " →") : el("span"));
+      v.append(pied);
+      return b;
+    });
+    function montrer(i, defiler) {
+      vs.forEach((v, j) => v.classList.toggle("actif", j === i));
+      boutons.forEach((b, j) => b.setAttribute("aria-selected", j === i));
+      vus.add(vs[i].id); ecrire("vus:" + slug, [...vus].join(","));
+      boutons.forEach((b, j) => b.classList.toggle("vu", vus.has(vs[j].id)));
+      prog.firstChild.style.width = Math.round(100 * vus.size / vs.length) + "%";
+      history.replaceState(null, "", "#" + vs[i].id);
+      boutons[i].scrollIntoView({ block: "nearest", inline: "center" });
+      if (defiler && !document.body.classList.contains("tout-voir")) {
+        const y = nav.getBoundingClientRect().top + scrollY - 50;
+        if (scrollY > y) scrollTo({ top: y });
+      }
+    }
+    const depuisHash = () => { const i = vs.findIndex((v) => "#" + v.id === location.hash); return i < 0 ? 0 : i; };
+    montrer(depuisHash(), false);
+    addEventListener("hashchange", () => montrer(depuisHash(), false));
+    nav.addEventListener("keydown", (e) => {
+      const i = boutons.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === "ArrowRight" && i < vs.length - 1) { montrer(i + 1); boutons[i + 1].focus(); }
+      if (e.key === "ArrowLeft" && i > 0) { montrer(i - 1); boutons[i - 1].focus(); }
+    });
+  }
+
+  // ---------- Étapes pas à pas ----------
+  function etapes() {
+    $$("ol.etapes[data-pas-a-pas]").forEach((ol) => {
+      const lis = $$(":scope > li", ol);
+      if (lis.length < 2) return;
+      let i = 0, modePas = true;
+      const compte = el("span", { class: "compte" });
+      const prec = el("button", { class: "bouton", type: "button", onclick: () => aller(i - 1) }, "◀");
+      const suiv = el("button", { class: "bouton", type: "button", onclick: () => aller(i + 1) }, "▶");
+      const bascule = el("button", { class: "bouton", type: "button", onclick: () => { modePas = !modePas; rendre(); } });
+      const cmd = el("div", { class: "etapes-cmd" }, compte, prec, suiv, bascule);
+      ol.before(cmd);
+      function aller(j) { i = Math.max(0, Math.min(lis.length - 1, j)); rendre(); }
+      function rendre() {
+        ol.classList.toggle("pas-a-pas", modePas);
+        lis.forEach((li, j) => li.classList.toggle("courante", j === i));
+        compte.textContent = modePas ? "Étape " + (i + 1) + " / " + lis.length : lis.length + " étapes";
+        prec.hidden = suiv.hidden = !modePas;
+        prec.disabled = i === 0; suiv.disabled = i === lis.length - 1;
+        bascule.textContent = modePas ? "Tout voir" : "Pas à pas";
+      }
+      rendre();
+    });
+  }
+
+  // ---------- Arbre de décision ----------
+  function arbres() {
+    $$(".arbre").forEach((a) => {
+      const noeuds = $$(".noeud", a);
+      const depart = a.dataset.depart || (noeuds[0] && noeuds[0].id);
+      const recommencer = () => {
+        noeuds.forEach((n) => { n.classList.remove("montre", "passe"); $$(".choix button", n).forEach((b) => b.classList.remove("pris")); });
+        const d = a.querySelector("#" + CSS.escape(depart)); if (d) d.classList.add("montre");
+      };
+      const chemin = el("div", { class: "arbre-chemin" });
+      noeuds.forEach((n) => chemin.append(n));
+      a.append(chemin, el("div", { class: "arbre-cmd" }, el("button", { class: "bouton", type: "button", onclick: recommencer }, "↺ Recommencer")));
+      a.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-vers]");
+        if (!b) return;
+        const n = b.closest(".noeud");
+        // tout ce qui suit ce nœud dans le chemin est effacé, puis on descend
+        let apres = false;
+        $$(".noeud.montre", a).forEach((x) => { if (apres) { x.classList.remove("montre", "passe"); $$(".choix button", x).forEach((y) => y.classList.remove("pris")); } if (x === n) apres = true; });
+        $$(".choix button", n).forEach((y) => y.classList.toggle("pris", y === b));
+        n.classList.add("passe");
+        const cible = a.querySelector("#" + CSS.escape(b.dataset.vers));
+        if (cible) { chemin.append(cible); cible.classList.add("montre"); cible.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      });
+      recommencer();
+    });
+  }
+
+  // ---------- Cartes à retourner ----------
+  function cartes() {
+    $$(".carte").forEach((c) => {
+      if (!$(".carte-in", c)) { const i = el("div", { class: "carte-in" }); [...c.children].forEach((x) => i.append(x)); c.append(i); }
+      c.tabIndex = 0; c.setAttribute("role", "button");
+      const t = () => c.classList.toggle("retournee");
+      c.addEventListener("click", t);
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+    });
+  }
+
+  // ---------- QCM ----------
+  function qcm() {
+    $$(".qcm").forEach((bloc) => {
+      const qs = $$(".question", bloc);
+      let bonnes = 0, faites = 0;
+      const score = el("div", { class: "qcm-score" });
+      const txt = el("span");
+      score.append(txt, el("button", { class: "bouton", type: "button", onclick: () => {
+        qs.forEach((q) => { q.classList.remove("repondue"); $$(".options button", q).forEach((b) => { b.disabled = false; b.classList.remove("bonne", "fausse"); }); });
+        bonnes = faites = 0; maj(); qs[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      } }, "↺ Recommencer"));
+      bloc.append(score);
+      const maj = () => { txt.textContent = faites ? bonnes + " / " + faites + " juste" + (bonnes > 1 ? "s" : "") + " — " + (qs.length - faites) + " restante(s)" : qs.length + " questions"; };
+      qs.forEach((q) => {
+        const opts = $$(".options button", q);
+        const bonne = parseInt(q.dataset.bonne, 10) - 1;
+        opts.forEach((b, i) => {
+          b.type = "button";
+          b.addEventListener("click", () => {
+            if (q.classList.contains("repondue")) return;
+            q.classList.add("repondue"); faites++;
+            if (i === bonne) bonnes++;
+            opts.forEach((o, j) => { o.disabled = true; if (j === bonne) o.classList.add("bonne"); else if (j === i) o.classList.add("fausse"); });
+            maj();
+          });
+        });
+      });
+      maj();
+    });
+  }
+
+  // ---------- Mode révision ----------
+  function revision() {
+    document.addEventListener("click", (e) => {
+      if (!document.body.classList.contains("revision")) return;
+      const c = e.target.closest(".cache, .memo li");
+      if (c) { c.classList.toggle("vu"); e.preventDefault(); }
+    }, true);
+  }
+
+  // ---------- Liens entre fiches, pied, navigation ----------
+  function liensFiches() {
+    const toutes = PSE.toutesFiches();
+    $$("a.lien-fiche[data-fiche]").forEach((a) => {
+      const f = toutes.find((x) => x.slug === a.dataset.fiche);
+      if (!f) { a.classList.add("a-venir"); a.title = "Fiche inconnue : " + a.dataset.fiche; return; }
+      if (f.statut !== "fait") { a.classList.add("a-venir"); a.removeAttribute("href"); a.title = f.titre + " — pas encore écrite"; return; }
+      a.href = PSE.chemin(f); a.title = f.titre;
+    });
+  }
+
+  function piedFiche() {
+    const main = $("main.page") || document.body;
+    const slug = document.body.dataset.fiche;
+    const toutes = PSE.toutesFiches();
+    const moi = toutes.find((f) => f.slug === slug);
+
+    // Sources : toutes les pastilles de la page, dans l'ordre des codes
+    const ordre = (c) => c.slice(0, 2) + ({ AC: 0, PR: 1, FT: 2 }[typeDe(c)] || 3) + c.slice(4);
+    const codes = [...new Set($$(".src[data-code]").map((s) => s.dataset.code.toUpperCase()))].sort((a, b) => ordre(a).localeCompare(ordre(b)));
+    let pied = $("#sources");
+    if (!pied) { pied = el("footer", { id: "sources", class: "fiche-pied" }); main.append(pied); }
+    pied.innerHTML = "";
+    pied.append(el("h3", {}, "Sources"),
+      el("p", {}, "Recommandations relatives à l'organisation des premiers secours — PSE, DGSCGC, édition décembre 2023. Cette fiche n'utilise que ces fiches ; ce qu'elles ne disent pas est signalé « Non précisé par les Recos »."));
+    const ul = el("ul");
+    codes.forEach((c) => {
+      const s = el("span", { class: "src", "data-code": c });
+      const i = (window.PSE_SOURCES || {})[c];
+      ul.append(el("li", {}, s, i ? el("span", {}, i.titre + " — p. " + i.pages) : null, i ? PSE.niveauxDe([c]).map(etiquetteNiveau) : null));
+    });
+    pied.append(ul);
+    if (moi) {
+      const manquants = moi.codes.filter((c) => !codes.includes(c));
+      if (manquants.length) pied.append(el("p", { class: "encart attention" }, "Codes prévus pour cette fiche mais non cités : " + manquants.join(", ")));
+    }
+    remplirSources(pied);
+
+    // Statut d'apprentissage, rappelé en bas de fiche
+    if (slug) pied.append(blocStatut(slug));
+
+    // Précédente / suivante dans la partie (fiches écrites seulement)
+    if (moi) {
+      const soeurs = moi.partie.fiches.filter((f) => f.statut === "fait" || f.slug === slug).map((f) => Object.assign({ partie: moi.partie }, f));
+      const i = soeurs.findIndex((f) => f.slug === slug);
+      const nav = el("nav", { class: "nav-fiches" });
+      if (i > 0) nav.append(el("a", { href: PSE.chemin(soeurs[i - 1]) }, el("small", {}, "← Fiche précédente"), soeurs[i - 1].titre));
+      if (i < soeurs.length - 1) nav.append(el("a", { class: "suiv", href: PSE.chemin(soeurs[i + 1]) }, el("small", {}, "Fiche suivante →"), soeurs[i + 1].titre));
+      if (nav.children.length) pied.append(nav);
+    }
+  }
+
+  // Choix du statut : cinq boutons radio ; tous les blocs de la page restent synchronisés.
+  function blocStatut(slug) {
+    const groupe = el("div", { class: "statut-choix", role: "radiogroup", "aria-label": "Statut d'apprentissage de la fiche" });
+    STATUTS.forEach(([k, ic, lib]) => groupe.append(el("button", { type: "button", role: "radio", class: "s-" + k, "data-s": k,
+      onclick: () => { PSE.poserStatut(slug, k); majStatuts(slug); } }, el("span", { class: "ic", "aria-hidden": "true" }, ic), " " + lib)));
+    const bloc = el("div", { class: "statut-fiche" }, el("span", { class: "lib" }, "Mon statut"), groupe);
+    majStatuts(slug, bloc);
+    return bloc;
+  }
+  function majStatuts(slug, racine) {
+    const s = PSE.statut(slug);
+    $$(".statut-choix button", racine).forEach((b) => b.setAttribute("aria-checked", b.dataset.s === s ? "true" : "false"));
+    document.body.dataset.statut = s;
+  }
+
+  function initFiche() {
+    const slug = document.body.dataset.fiche;
+    const f = PSE.toutesFiches().find((x) => x.slug === slug);
+    // Statut sous l'en-tête de la fiche
+    if (slug) remonterLocal(slug);
+    if (slug && !$(".statut-fiche")) {
+      const ancre = $(".puces-src") || $("main h1");
+      if (ancre) ancre.after(blocStatut(slug));
+    }
+    barre([el("a", { href: RACINE + "index.html" }, "LEARN PSE"), " › ",
+      f ? el("a", { href: RACINE + "index.html#" + f.partie.id }, f.partie.titre) : "", f ? " › " : "",
+      el("span", {}, f ? f.titre : document.title)]);
+    // Niveaux déduits des codes, s'ils ne sont pas écrits
+    const puces = $(".puces-src");
+    if (puces && f && !$(".niveau", puces)) PSE.niveauxDe(f.codes).forEach((n) => puces.append(etiquetteNiveau(n)));
+    remplirSources();
+    liensFiches();
+    piedFiche();
+  }
+
+  // ---------- Accueil ----------
+  function initAccueil() {
+    barre([el("span", {}, "LEARN PSE — Recommandations PSE (déc. 2023)")]);
+    const cible = $("#parties");
+    const toutes = PSE.toutesFiches();
+    const faites = toutes.filter((f) => f.statut === "fait");
+    const stats = $("#stats");
+    if (stats) {
+      stats.innerHTML = "";
+      const nbCodes = Object.keys(window.PSE_SOURCES || {}).length;
+      const couverts = new Set(faites.flatMap((f) => f.codes)).size;
+      faites.forEach((f) => remonterLocal(f.slug));
+      const nb = (k) => faites.filter((f) => PSE.statut(f.slug) === k).length;
+      [[faites.length + " / " + toutes.length, "fiches écrites"], [couverts + " / " + nbCodes, "fiches des Recos couvertes"],
+       [nb("terminee") + " / " + faites.length, "✓ terminées"], [nb("en-cours"), "◐ en cours"], [nb("a-revoir"), "↻ à revoir"]]
+        .forEach(([b, s]) => stats.append(el("div", { class: "stat" }, el("b", {}, String(b)), el("span", {}, s))));
+    }
+    cible.innerHTML = "";
+    (window.PSE_PARTIES || []).forEach((id) => {
+      const p = PSE.parties[id];
+      if (!p) { cible.append(el("p", { class: "encart danger" }, "Manifeste introuvable : parties/" + id + "/_partie.js")); return; }
+      const n = p.fiches.filter((f) => f.statut === "fait").length;
+      const chap = [...new Set(p.fiches.flatMap((f) => f.codes.map((c) => c.slice(0, 2))))];
+      const sec = el("section", { class: "partie", id: p.id },
+        el("div", { class: "partie-titre" }, el("h2", {}, p.titre),
+          el("span", { class: "muet" }, "Chap. " + chap.join(", ") + " · " + n + " / " + p.fiches.length + " fiches")));
+      const grille = el("div", { class: "tuiles" });
+      p.fiches.forEach((f) => {
+        const fait = f.statut === "fait";
+        const ff = Object.assign({ partie: p }, f);
+        const niv = PSE.niveauxDe(f.codes);
+        const recherche = [f.titre, f.slug, ...f.codes, ...f.codes.map((c) => ((window.PSE_SOURCES || {})[c] || {}).titre || "")].join(" ").toLowerCase();
+        const t = el(fait ? "a" : "div", { class: "tuile" + (fait ? "" : " a-faire"), href: fait ? PSE.chemin(ff) : null,
+          "data-recherche": recherche, "data-niveaux": niv.join(""), "data-fait": fait ? "1" : "0", "data-statut": PSE.statut(f.slug) },
+          el("span", { class: "etat " + (fait ? "s-" + PSE.statut(f.slug) : "a-faire") }, fait ? PSE.libelleStatut(PSE.statut(f.slug)) : "○ à venir"),
+          el("span", { class: "t" }, f.titre),
+          el("span", { class: "codes" }, ...niv.map(etiquetteNiveau), ...f.codes.map((c) => el("span", { class: "src", "data-code": c, "data-court": "" }))));
+        grille.append(t);
+      });
+      sec.append(grille);
+      cible.append(sec);
+    });
+    remplirSources(cible);
+
+    // Recherche et filtres
+    const champ = $("#recherche");
+    let filtre = lire("filtre", "tout");
+    if (!$$("#filtres button").some((b) => b.dataset.f === filtre)) filtre = "tout";   // ancien filtre (« Disponibles », « À réviser »)
+    const appliquer = () => {
+      const q = (champ ? champ.value : "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      $$(".tuile").forEach((t) => {
+        const txt = t.dataset.recherche.normalize("NFD").replace(/[̀-ͯ]/g, "");
+        let ok = !q || q.split(/\s+/).every((m) => txt.includes(m));
+        if (filtre === "1" || filtre === "2") ok = ok && t.dataset.niveaux.includes(filtre);
+        if (filtre === "faites") ok = ok && t.dataset.fait === "1";
+        if (filtre.startsWith("s:")) ok = ok && t.dataset.fait === "1" && t.dataset.statut === filtre.slice(2);
+        t.classList.toggle("cache-filtre", !ok);
+      });
+      $$(".partie").forEach((s) => s.classList.toggle("cache-filtre", !$$(".tuile:not(.cache-filtre)", s).length));
+      $$("#filtres button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.f === filtre));
+    };
+    if (champ) champ.addEventListener("input", appliquer);
+    $$("#filtres button").forEach((b) => b.addEventListener("click", () => { filtre = b.dataset.f; ecrire("filtre", filtre); appliquer(); }));
+    appliquer();
+    if (location.hash) { const s = $(location.hash); if (s) s.scrollIntoView(); }
+  }
+
+  // ---------- Démarrage ----------
+  document.addEventListener("DOMContentLoaded", () => {
+    remplirSources();
+    if (document.body.classList.contains("fiche")) { volets(); etapes(); arbres(); cartes(); qcm(); revision(); }
+    Promise.all([PSE.pret, PSE.suiviPret]).then(() => {
+      if (document.body.classList.contains("accueil")) initAccueil();
+      else if (document.body.classList.contains("fiche")) initFiche();
+    });
+  });
+})();
+
+</script>
+<script>
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p01-attitude-psy",
+ "titre": "Attitude, comportement & souffrance psychique",
+ "fiches": [
+  {
+   "fichier": "citoyen-securite-civile.html",
+   "slug": "citoyen-securite-civile",
+   "titre": "Le citoyen de Sécurité Civile",
+   "codes": [
+    "01AC01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "attitude-comportement.html",
+   "slug": "attitude-comportement",
+   "titre": "Enjeux, principes, attitude et comportement",
+   "codes": [
+    "01AC02",
+    "01AC03"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "abord-relationnel.html",
+   "slug": "abord-relationnel",
+   "titre": "L'abord relationnel (adulte et enfant)",
+   "codes": [
+    "01PR01",
+    "01PR02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "potentiel-mental.html",
+   "slug": "potentiel-mental",
+   "titre": "Préservation du potentiel mental du secouriste",
+   "codes": [
+    "01AC04",
+    "01FT01",
+    "01FT02",
+    "01FT03",
+    "01FT04",
+    "01FT05"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "situation-de-crise.html",
+   "slug": "situation-de-crise",
+   "titre": "Personne en situation de crise",
+   "codes": [
+    "09AC01",
+    "09PR01"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p02-bilans",
+ "titre": "Bilans",
+ "fiches": [
+  {
+   "fichier": "bilan-4-regards.html",
+   "slug": "bilan-4-regards",
+   "titre": "Le bilan : les quatre regards",
+   "codes": [
+    "02AC01",
+    "02PR01",
+    "02PR02",
+    "02PR03",
+    "02PR04"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "surveillance-transmission.html",
+   "slug": "surveillance-transmission",
+   "titre": "Surveillance et transmission du bilan",
+   "codes": [
+    "02PR05",
+    "02PR06"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "retournement.html",
+   "slug": "retournement",
+   "titre": "Retournement d'une victime",
+   "codes": [
+    "02FT01",
+    "02FT02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "fonction-respiratoire.html",
+   "slug": "fonction-respiratoire",
+   "titre": "Évaluer la fonction respiratoire (et SpO2)",
+   "codes": [
+    "02FT03",
+    "02FT07"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "fonction-circulatoire.html",
+   "slug": "fonction-circulatoire",
+   "titre": "Évaluer la fonction circulatoire (et pression artérielle)",
+   "codes": [
+    "02FT04",
+    "02FT06"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "fonction-neurologique.html",
+   "slug": "fonction-neurologique",
+   "titre": "Évaluer la fonction neurologique",
+   "codes": [
+    "02FT09"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "glycemie-temperature.html",
+   "slug": "glycemie-temperature",
+   "titre": "Glycémie capillaire et température",
+   "codes": [
+    "02FT05",
+    "02FT08"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "douleur.html",
+   "slug": "douleur",
+   "titre": "Mesure de la douleur",
+   "codes": [
+    "02FT10"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "recherche-lesions.html",
+   "slug": "recherche-lesions",
+   "titre": "Recherche des lésions",
+   "codes": [
+    "02FT11"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "electrocardiogramme.html",
+   "slug": "electrocardiogramme",
+   "titre": "Réaliser un électrocardiogramme",
+   "codes": [
+    "02FT12"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p03-protection-hygiene",
+ "titre": "Protection, hygiène & situations particulières",
+ "fiches": [
+  {
+   "fichier": "securite-intervention.html",
+   "slug": "securite-intervention",
+   "titre": "Protection et sécurité sur intervention",
+   "codes": [
+    "03AC01",
+    "03PR01",
+    "03PR02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "degagement-urgence.html",
+   "slug": "degagement-urgence",
+   "titre": "Dégagement d'urgence",
+   "codes": [
+    "03FT01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "aev.html",
+   "slug": "aev",
+   "titre": "Accident d'exposition à un risque viral",
+   "codes": [
+    "04AC01",
+    "04PR01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "risque-infectieux.html",
+   "slug": "risque-infectieux",
+   "titre": "Risque infectieux et précautions",
+   "codes": [
+    "04AC02",
+    "04PR02",
+    "04PR03",
+    "04FT01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "mains-et-gants.html",
+   "slug": "mains-et-gants",
+   "titre": "Hygiène des mains et gants",
+   "codes": [
+    "04FT02",
+    "04FT03",
+    "04FT04",
+    "04FT07"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "nettoyage-desinfection.html",
+   "slug": "nettoyage-desinfection",
+   "titre": "Nettoyage, désinfection et déchets",
+   "codes": [
+    "04FT05",
+    "04FT06",
+    "04FT08",
+    "04FT09"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "nombreuses-victimes.html",
+   "slug": "nombreuses-victimes",
+   "titre": "Situation à nombreuses victimes",
+   "codes": [
+    "11AC01",
+    "11FT01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "informations-generales.html",
+   "slug": "informations-generales",
+   "titre": "Informations générales",
+   "codes": [
+    "12AC01"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p04-arret-cardiaque",
+ "titre": "Arrêt cardiaque, ventilation & oxygène",
+ "fiches": [
+  {
+   "fichier": "arret-cardiaque.html",
+   "slug": "arret-cardiaque",
+   "titre": "Arrêt cardiaque (adulte, enfant, nourrisson)",
+   "codes": [
+    "05AC01",
+    "05PR01",
+    "05PR02",
+    "05PR03",
+    "05PR04"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "compressions-thoraciques.html",
+   "slug": "compressions-thoraciques",
+   "titre": "Compressions thoraciques",
+   "codes": [
+    "05FT04"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "defibrillateur.html",
+   "slug": "defibrillateur",
+   "titre": "Utilisation d'un défibrillateur automatisé externe",
+   "codes": [
+    "05FT15"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "ventilation-artificielle.html",
+   "slug": "ventilation-artificielle",
+   "titre": "Ventilation artificielle, canule et aspiration",
+   "codes": [
+    "05FT16",
+    "05FT17",
+    "05FT12",
+    "05FT02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "oxygene.html",
+   "slug": "oxygene",
+   "titre": "Oxygène : inhalation, insufflation, bouteille",
+   "codes": [
+    "05FT01",
+    "05FT20",
+    "05FT21"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p05-detresses",
+ "titre": "Détresses, obstruction & perte de connaissance",
+ "fiches": [
+  {
+   "fichier": "detresse-circulatoire.html",
+   "slug": "detresse-circulatoire",
+   "titre": "Détresse circulatoire",
+   "codes": [
+    "05AC02",
+    "05PR05"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "detresse-neurologique.html",
+   "slug": "detresse-neurologique",
+   "titre": "Détresse neurologique",
+   "codes": [
+    "05AC03",
+    "05PR06"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "detresse-respiratoire.html",
+   "slug": "detresse-respiratoire",
+   "titre": "Détresse respiratoire",
+   "codes": [
+    "05AC04",
+    "05PR07"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "obstruction-voies-aeriennes.html",
+   "slug": "obstruction-voies-aeriennes",
+   "titre": "Obstruction des voies aériennes par un corps étranger",
+   "codes": [
+    "05AC07",
+    "05PR10",
+    "05PR11",
+    "05FT05",
+    "05FT06",
+    "05FT07"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "liberation-voies-aeriennes.html",
+   "slug": "liberation-voies-aeriennes",
+   "titre": "Libération des voies aériennes",
+   "codes": [
+    "05FT09",
+    "05FT10",
+    "05FT11"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "perte-de-connaissance.html",
+   "slug": "perte-de-connaissance",
+   "titre": "Perte de connaissance et PLS",
+   "codes": [
+    "05AC08",
+    "05PR12",
+    "05PR13",
+    "05FT18",
+    "05FT19"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "rechauffement.html",
+   "slug": "rechauffement",
+   "titre": "Techniques de réchauffement",
+   "codes": [
+    "05FT22"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p06-hemorragies-malaises",
+ "titre": "Hémorragies & malaises",
+ "fiches": [
+  {
+   "fichier": "hemorragie-externe.html",
+   "slug": "hemorragie-externe",
+   "titre": "Hémorragie externe",
+   "codes": [
+    "05AC05",
+    "05PR08",
+    "05FT03",
+    "05FT13",
+    "05FT08",
+    "05FT14"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "hemorragie-exteriorisee.html",
+   "slug": "hemorragie-exteriorisee",
+   "titre": "Hémorragie extériorisée",
+   "codes": [
+    "05AC06",
+    "05PR09"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "section-de-membre.html",
+   "slug": "section-de-membre",
+   "titre": "Section de membre",
+   "codes": [
+    "05AC09",
+    "05PR14",
+    "08FT17"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "malaise-aggravation.html",
+   "slug": "malaise-aggravation",
+   "titre": "Malaise et aggravation de maladie",
+   "codes": [
+    "06AC06",
+    "06PR06",
+    "06FT03"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "positions-attente.html",
+   "slug": "positions-attente",
+   "titre": "Positions d'attente et de transport",
+   "codes": [
+    "06FT01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "aide-medicaments.html",
+   "slug": "aide-medicaments",
+   "titre": "Aide à la prise de médicaments",
+   "codes": [
+    "06FT02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "avc.html",
+   "slug": "avc",
+   "titre": "Accident vasculaire cérébral",
+   "codes": [
+    "06AC01",
+    "06PR01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "crise-convulsive.html",
+   "slug": "crise-convulsive",
+   "titre": "Crise convulsive généralisée",
+   "codes": [
+    "06AC02",
+    "06PR02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "asthme.html",
+   "slug": "asthme",
+   "titre": "Crise d'asthme",
+   "codes": [
+    "06AC03",
+    "06PR03"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "douleur-thoracique.html",
+   "slug": "douleur-thoracique",
+   "titre": "Douleur thoracique (non traumatique)",
+   "codes": [
+    "06AC04",
+    "06PR04"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "hypoglycemie.html",
+   "slug": "hypoglycemie",
+   "titre": "Malaise hypoglycémique chez le diabétique",
+   "codes": [
+    "06AC05",
+    "06PR05"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "reaction-allergique.html",
+   "slug": "reaction-allergique",
+   "titre": "Réaction allergique grave",
+   "codes": [
+    "06AC07",
+    "06PR07"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p07-circonstancielles-1",
+ "titre": "Atteintes circonstancielles (1/2)",
+ "fiches": [
+  {
+   "fichier": "accident-electrique.html",
+   "slug": "accident-electrique",
+   "titre": "Accident électrique",
+   "codes": [
+    "07AC01",
+    "07PR01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "plongee.html",
+   "slug": "plongee",
+   "titre": "Accidents liés à la plongée",
+   "codes": [
+    "07AC02",
+    "07PR02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "accouchement.html",
+   "slug": "accouchement",
+   "titre": "Accouchement inopiné et nouveau-né",
+   "codes": [
+    "07AC03",
+    "07PR03",
+    "07PR04",
+    "07FT01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "chaleur.html",
+   "slug": "chaleur",
+   "titre": "Affections liées à la chaleur",
+   "codes": [
+    "07AC04",
+    "07PR05"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "compression-membre.html",
+   "slug": "compression-membre",
+   "titre": "Compression de membre",
+   "codes": [
+    "07AC05",
+    "07PR06"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "gelures.html",
+   "slug": "gelures",
+   "titre": "Gelures",
+   "codes": [
+    "07AC06",
+    "07PR07"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "hypothermie.html",
+   "slug": "hypothermie",
+   "titre": "Hypothermie",
+   "codes": [
+    "07AC07",
+    "07PR08"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p08-circonstancielles-2",
+ "titre": "Atteintes circonstancielles (2/2)",
+ "fiches": [
+  {
+   "fichier": "intoxications.html",
+   "slug": "intoxications",
+   "titre": "Intoxications",
+   "codes": [
+    "07AC08",
+    "07PR09",
+    "07PR10"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "noyade.html",
+   "slug": "noyade",
+   "titre": "Noyade",
+   "codes": [
+    "07AC09",
+    "07PR11"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "pendaison-strangulation.html",
+   "slug": "pendaison-strangulation",
+   "titre": "Pendaison, strangulation",
+   "codes": [
+    "07AC10",
+    "07PR12"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "piqures-morsures.html",
+   "slug": "piqures-morsures",
+   "titre": "Piqûres et morsures",
+   "codes": [
+    "07AC11",
+    "07PR13"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "syndrome-suspension.html",
+   "slug": "syndrome-suspension",
+   "titre": "Syndrome de suspension",
+   "codes": [
+    "07AC12",
+    "07PR14"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "explosion.html",
+   "slug": "explosion",
+   "titre": "Victimes d'explosion",
+   "codes": [
+    "07AC13",
+    "07PR15"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "avalanche.html",
+   "slug": "avalanche",
+   "titre": "Victimes d'avalanche",
+   "codes": [
+    "07AC14",
+    "07PR16"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "foudre.html",
+   "slug": "foudre",
+   "titre": "Accidents liés à la foudre",
+   "codes": [
+    "07AC15",
+    "07PR17"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p09-traumatismes",
+ "titre": "Traumatismes",
+ "fiches": [
+  {
+   "fichier": "brulures.html",
+   "slug": "brulures",
+   "titre": "Brûlures",
+   "codes": [
+    "08AC01",
+    "08PR01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "plaies.html",
+   "slug": "plaies",
+   "titre": "Plaies",
+   "codes": [
+    "08AC02",
+    "08PR02"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "pansements-froid.html",
+   "slug": "pansements-froid",
+   "titre": "Pansements, emballage et application de froid",
+   "codes": [
+    "08FT13",
+    "08FT14",
+    "08FT15",
+    "08FT16"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "trauma-abdomen.html",
+   "slug": "trauma-abdomen",
+   "titre": "Traumatisme de l'abdomen",
+   "codes": [
+    "08AC03",
+    "08PR03"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "trauma-bassin.html",
+   "slug": "trauma-bassin",
+   "titre": "Traumatisme du bassin et contention pelvienne",
+   "codes": [
+    "08AC04",
+    "08PR04",
+    "08FT01"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "trauma-crane.html",
+   "slug": "trauma-crane",
+   "titre": "Traumatisme du crâne",
+   "codes": [
+    "08AC05",
+    "08PR05"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "trauma-dos-cou.html",
+   "slug": "trauma-dos-cou",
+   "titre": "Traumatisme du dos et du cou",
+   "codes": [
+    "08AC06",
+    "08PR06"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "trauma-thorax.html",
+   "slug": "trauma-thorax",
+   "titre": "Traumatisme du thorax",
+   "codes": [
+    "08AC07",
+    "08PR07"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "trauma-membres.html",
+   "slug": "trauma-membres",
+   "titre": "Traumatisme des membres",
+   "codes": [
+    "08AC08",
+    "08PR08"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "trauma-face-cou.html",
+   "slug": "trauma-face-cou",
+   "titre": "Traumatisme de la face et de la face antérieure du cou",
+   "codes": [
+    "08AC09",
+    "08PR09"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p10-immobilisations",
+ "titre": "Immobilisations",
+ "fiches": [
+  {
+   "fichier": "immobilisation-membres.html",
+   "slug": "immobilisation-membres",
+   "titre": "Immobiliser un membre (attelles, écharpes, réalignement)",
+   "codes": [
+    "08FT02",
+    "08FT03",
+    "08FT05",
+    "08FT11"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "attelle-traction.html",
+   "slug": "attelle-traction",
+   "titre": "Attelle à traction",
+   "codes": [
+    "08FT04"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "tete-rachis-cervical.html",
+   "slug": "tete-rachis-cervical",
+   "titre": "Tête et rachis cervical : maintien, collier, ACT, casque",
+   "codes": [
+    "08FT08",
+    "08FT10",
+    "08FT09",
+    "08FT12"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "immobilisation-generale.html",
+   "slug": "immobilisation-generale",
+   "titre": "Immobilisation générale : plan dur et matelas à dépression",
+   "codes": [
+    "08FT06",
+    "08FT07"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+/* Manifeste de la partie. Écrit une fois par _outils/plan.py, puis tenu À LA MAIN
+   par la session qui traite cette partie (statut « fait » quand une fiche est livrée). */
+PSE.partie({
+ "id": "p11-relevage-brancardage",
+ "titre": "Relevage & brancardage",
+ "fiches": [
+  {
+   "fichier": "relevage-principes.html",
+   "slug": "relevage-principes",
+   "titre": "Relevage et brancardage : principes, dispositif de portage",
+   "codes": [
+    "10AC01",
+    "10FT08"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "deplacements.html",
+   "slug": "deplacements",
+   "titre": "Aide à la marche, chaise de transport, victime non valide",
+   "codes": [
+    "10FT01",
+    "10FT05",
+    "10FT06"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "relevages.html",
+   "slug": "relevages",
+   "titre": "Relevages (cuillère, 4 et 3 secouristes, position particulière, alèse)",
+   "codes": [
+    "10FT09",
+    "10FT10",
+    "10FT11",
+    "10FT12",
+    "10FT13"
+   ],
+   "statut": "fait"
+  },
+  {
+   "fichier": "brancardage.html",
+   "slug": "brancardage",
+   "titre": "Brancardage, arrimage et installation dans le vecteur",
+   "codes": [
+    "10FT02",
+    "10FT03",
+    "10FT04",
+    "10FT07"
+   ],
+   "statut": "fait"
+  }
+ ]
+});
+
+</script>
+</head>
+<body class="accueil">
+<header class="barre"></header>
+<main class="page">
+  <div class="accueil-hero">
+    <div class="surtitre">Premiers secours en équipe · PSE1 & PSE2</div>
+    <h1>LEARN PSE</h1>
+    <p class="chapeau">Une fiche par situation : comprendre, reconnaître, agir, les gestes pas à pas, puis se tester.
+      Tout vient des <strong>Recommandations PSE — édition décembre 2023</strong>, et de rien d'autre.
+      Chaque affirmation porte le code de la fiche des Recos d'où elle vient.</p>
+    <p style="margin:14px 0 0"><a class="bouton" href="parcours.html" style="font-weight:700;padding:.55rem 1.1rem;border-color:var(--accent);color:var(--accent);background:var(--accent-doux);text-decoration:none">🎮 Parcours FC : révision espacée, cas concrets, défis</a></p>
+    <div class="stats" id="stats"></div>
+    <div class="recherche">
+      <input id="recherche" type="search" placeholder="Chercher : garrot, PLS, 05FT08, hypothermie…" aria-label="Chercher une fiche">
+    </div>
+    <div class="filtres" id="filtres" role="group" aria-label="Filtrer">
+      <button class="bouton" data-f="tout" type="button">Tout</button>
+      <button class="bouton" data-f="1" type="button">PSE1</button>
+      <button class="bouton" data-f="2" type="button">PSE2</button>
+      <button class="bouton" data-f="s:a-faire" type="button">○ À faire</button>
+      <button class="bouton" data-f="s:en-cours" type="button">◐ En cours</button>
+      <button class="bouton" data-f="s:terminee" type="button">✓ Terminée</button>
+      <button class="bouton" data-f="s:a-revoir" type="button">↻ À revoir</button>
+    </div>
+  </div>
+  <div id="parties"><p class="muet">Chargement des parties…</p></div>
+  <footer class="fiche-pied">
+    <p>Légende des codes : <span class="src t-AC">AC</span> apport de connaissances ·
+      <span class="src t-PR">PR</span> procédure · <span class="src t-FT">FT</span> fiche technique.
+      <span class="niveau n1">PSE1</span> / <span class="niveau n2">PSE2</span> : enseignement obligatoire au niveau indiqué par les Recos.</p>
+    <p>Le statut de chaque fiche (à faire, en cours, terminée, à revoir, non traqué) se choisit en haut de la fiche. Ce sont les statuts du hub des fiches du JWeb : sur le JWeb, ils sont gardés sur le serveur (les mêmes sur PC et téléphone) ; ailleurs, dans ce navigateur.</p>
+  </footer>
+</main>
+</body>
+</html>
